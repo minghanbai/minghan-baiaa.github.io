@@ -1,50 +1,85 @@
-<!-- 📁 index.html：W14 個人頁範本（現在照貼；✏️ 的行 Part 2 再改） -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <!-- ═══【1】基本設定（不用改） ═══ -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- ═══【2】分頁標題＋搜尋結果的說明 ═══ -->
-  <title>你的名字｜互動設計作品</title> <!-- ✏️ -->
-  <meta name="description" content="一句話介紹"> <!-- ✏️ -->
-
-  <!-- ═══【3】分享預覽名片（Part 2 再介紹） ═══ -->
-  <meta property="og:title" content="你的名字｜互動設計作品"> <!-- ✏️ -->
-  <meta property="og:description" content="一句話介紹"> <!-- ✏️ -->
-  <meta property="og:image" content="https://placehold.co/1200x630/png?text=Portfolio">
-  <meta property="og:url" content="https://帳號.github.io/"> <!-- ✏️ -->
-  <meta property="og:type" content="website">
-
-  <!-- ═══【4】分頁小圖示 ═══ -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
-
-  <!-- ═══【5】載入樣式和程式 ═══ -->
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W13 作品燈箱練習</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <!-- ═══【6】頁首：名字、介紹、複製按鈕 ═══ -->
-  <header class="hero">
-    <h1>你的名字</h1> <!-- ✏️ -->
-    <p class="intro">一句話介紹</p> <!-- ✏️ -->
-    <button type="button" id="copy-btn" class="copy-btn">複製這個網址</button>
+  <header>
+    <h1>灰盒作品｜作品燈箱練習</h1>
+    <button class="menu-toggle"
+            aria-expanded="false">☰ 選單</button>
+    <nav>
+      <button class="menu-close" aria-label="關閉選單">✕</button>
+      <a href="#about">關於</a>
+      <a href="#works">作品</a>
+      <a href="#contact">聯絡</a>
+    </nav>
   </header>
-
-  <!-- ═══【7】主要內容：關於我、期末作品集 ═══ -->
   <main>
     <section id="about">
-      <h2>關於我</h2>
-      <p>兩三句話介紹自己：喜歡做什麼、想做出什麼樣的作品。</p> <!-- ✏️ -->
+      <h2>關於</h2>
+      <p>灰盒只用色塊標出每一區，專心看互動。</p>
     </section>
-    <section id="portfolio">
-      <h2>期末作品集</h2>
-      <p class="note">整理中，W15 公開。</p>
+    <section id="works">
+      <h2>作品</h2>
+      <div class="works-grid">
+        <article class="work-card">
+          <img src="https://placehold.co/1600x900" alt="作品一：橫的圖">
+          <h3>作品一</h3>
+          <p>橫的圖</p>
+          <button class="work-open"
+            data-title="作品一"
+            data-img="https://placehold.co/1600x900"
+            data-desc="橫的圖：燈箱看得到全圖。">查看作品</button>
+        </article>
+        <article class="work-card">
+          <img src="https://placehold.co/800x1200" alt="作品二：直的圖">
+          <h3>作品二</h3>
+          <p>直的圖</p>
+          <button class="work-open"
+            data-title="作品二"
+            data-img="https://placehold.co/800x1200"
+            data-desc="直的圖：卡片裁掉的上下都看得到。">查看作品</button>
+        </article>
+        <article class="work-card">
+          <img src="https://placehold.co/1000x1000" alt="作品三：方的圖">
+          <h3>作品三</h3>
+          <p>方的圖</p>
+          <button class="work-open"
+            data-title="作品三"
+            data-img="https://placehold.co/1000x1000"
+            data-desc="方的圖：每顆按鈕帶自己的說明。">查看作品</button>
+        </article>
+        <article class="work-card">
+          <img src="https://placehold.co/1600x500" alt="作品四：很寬的圖">
+          <h3>作品四</h3>
+          <p>很寬的圖</p>
+          <button class="work-open"
+            data-title="作品四"
+            data-img="https://placehold.co/1600x500"
+            data-desc="很寬的圖：四張卡共用一個燈箱。">查看作品</button>
+        </article>
+      </div>
+    </section>
+    <section id="contact">
+      <h2>聯絡</h2>
+      <p>hello@example.com</p>
     </section>
   </main>
 
-  <!-- ═══【8】頁尾：年份由 main.js 自動填 ═══ -->
-  <footer>© <span id="year"></span> 個人頁</footer>
+  <dialog class="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close"
+              aria-label="關閉">✕</button>
+      <img class="lightbox-img" alt=""
+           src="https://placehold.co/1600x900">
+      <h3 class="lightbox-title"></h3>
+      <p class="lightbox-desc"></p>
+    </div>
+  </dialog>
 </body>
 </html>

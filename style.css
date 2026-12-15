@@ -1,0 +1,133 @@
+/* 📁 style.css：W12 練習頁完成版（①～⑦）＋⑧ 燈箱的長相 */
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #bbbbbb;
+  --bg-card: #eeeeee;
+  --text-main: #222222;
+  --accent-main: #dddddd;
+  --radius-card: 8px;
+}
+
+body       { background-color: var(--bg-page); color: var(--text-main); }
+header     { background-color: var(--bg-surface); }
+nav a      { background-color: var(--accent-main); }
+main       { max-width: 900px; margin: 0 auto; }
+.work-card { background-color: var(--bg-card); border-radius: var(--radius-card); }
+#contact   { min-height: 80vh; }
+
+/* ===== ① Flexbox 頁首 ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav { display: flex; gap: 24px; }
+
+/* ===== ② 圖片保險與 16:9 ===== */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.work-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ===== ③ Grid 作品牆 ===== */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+/* ===== ④ 吸頂頁首 ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+section { scroll-margin-top: 100px; }
+
+/* ===== ⑤ viewport：寫在 index.html 的 <head>，CSS 沒有這段 ===== */
+
+/* ===== ⑥ 手機版斷點 ===== */
+@media (max-width: 767px) {
+  header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  nav { gap: 16px; }
+  h1 { font-size: 24px; }
+  section { scroll-margin-top: 108px; }
+}
+
+/* ===== ⑦ 漢堡選單：W12 完成版（右側抽屜、會滑） ===== */
+.menu-toggle,
+.menu-close { display: none; }
+
+@media (max-width: 767px) {
+  header { flex-direction: row; }
+  .menu-toggle { display: block; }
+
+  nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 240px;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 96px;
+    background-color: var(--bg-surface);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .3s, visibility .3s;
+  }
+
+  .menu-close {
+    display: block;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  }
+
+  nav.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav { transition: none; }
+}
+
+/* ===== ⑧ 作品燈箱：dialog 的長相 ===== */
+.lightbox {
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  width: min(800px, 100% - 32px);
+}
+
+.lightbox::backdrop { background-color: rgba(0, 0, 0, 0.75); }
+
+.lightbox-content { padding: 24px; }
+
+.lightbox-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
